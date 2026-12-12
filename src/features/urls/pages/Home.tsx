@@ -3,7 +3,7 @@ import { useCopyToClipboard } from "../../../shared/hooks/useCopyToClipboard";
 import { useCreateUrl } from "../hooks/useCreateUrl";
 import styles from "./Home.module.css";
 
-const SHORT_BASE_URL = import.meta.env.VITE_SHORT_URL ?? "http://localhost:8080";
+const SHORT_BASE_URL = import.meta.env.VITE_SHORT_URL;
 
 const validateUrl = (value: string): string | null => {
   if (!value.trim()) return "Informe a URL que deseja encurtar.";
@@ -11,7 +11,7 @@ const validateUrl = (value: string): string | null => {
   const { protocol } = new URL(value);
   if (protocol === "http:" || protocol === "https:") return null;
 
-  return "Informe uma URL completa, ex.: https://youtube.com";
+  return "Informe uma URL completa, ex.: https://url.com";
 };
 
 const Home = () => {
